@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- PLACEHOLDER: page title -->
+<title>Olivia · pond</title>
+<meta name="description" content="An interactive pond. Move to ripple the water, click to feed the ducks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=DM+Serif+Display&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Fredoka:wght@600;700&family=Caveat:wght@500;600&family=Pinyon+Script&family=Gochi+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<!-- the visible name is drawn into the water (so the ducks swim beneath it); this copy is for screen readers -->
+<div class="sr"><h1 id="sr-title">Hello, it's Olivia</h1></div>
+
+<div id="loader" role="progressbar" aria-label="Filling the pond" aria-valuemin="0" aria-valuemax="100">
+  <div class="inner"><div id="percentage" aria-hidden="true">0</div></div>
+</div>
+<div id="dot" aria-hidden="true"></div>
+
+<!-- top nav: the same on every page; the links are filled from SITE in js/site.js -->
+<header class="bar">
+  <a class="brand" href="index.html" data-site="name">Olivia</a>
+  <nav class="nav" aria-label="Main">
+    <a data-site="linkedin" href="https://www.linkedin.com/in/olivialee609/" target="_blank" rel="noopener">LinkedIn<span class="ext" aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a>
+    <a data-site="github" href="https://github.com/olivialee0?tab=repositories" target="_blank" rel="noopener">GitHub<span class="ext" aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a>
+    <a href="works.html">Works</a>
+  </nav>
+  <div class="tools">
+    <button id="moon" aria-label="Night pond" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
+    </button>
+    <button id="edit" aria-expanded="false" hidden>edit</button>
+  </div>
+</header>
+
+<!-- PLACEHOLDER: the line under your name and your handle are set in js/pond.js (CONFIG) -->
+<p class="intro" id="intro"><span class="it"></span><br><a class="ig" target="_blank" rel="noopener"></a></p>
+
+<footer class="foot">
+  <label class="textslide"><span>text</span><input id="textK" type="checkbox" role="switch" checked aria-label="Show the text in the middle"><i aria-hidden="true"></i></label>
+</footer>
+
+<div id="panel" class="hidden" aria-label="Pond settings"></div>
+<noscript><p class="nojs">This pond needs JavaScript and WebGL2.</p></noscript>
+
+<script src="js/site.js"></script>
+<script src="js/pixelfx.js"></script>
+<script src="js/pond.js"></script>
+</body>
+</html>

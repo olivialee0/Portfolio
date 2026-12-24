@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" class="works">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Olivia · works</title>
+<meta name="description" content="Selected works.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Gochi+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="works">
+<!-- a still, softened view of the pond: no WebGL, painted once -->
+<div class="wbg" aria-hidden="true"></div>
+
+<!-- top nav: the same on every page; the links are filled from SITE in js/site.js -->
+<header class="bar">
+  <a class="brand" href="index.html" data-site="name">Olivia</a>
+  <nav class="nav" aria-label="Main">
+    <a data-site="linkedin" href="https://www.linkedin.com/in/olivialee609/" target="_blank" rel="noopener">LinkedIn<span class="ext" aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a>
+    <a data-site="github" href="https://github.com/olivialee0?tab=repositories" target="_blank" rel="noopener">GitHub<span class="ext" aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a>
+    <a href="works.html" aria-current="page">Works</a>
+  </nav>
+  <div class="tools">
+    <button id="moon" aria-label="Night pond" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="wk">
+  <header class="wk-head">
+    <p class="wk-hello">my works</p>
+    <h1 class="wk-title">Things I've done</h1>
+    <!-- PLACEHOLDER: set in js/site.js (SITE.worksLine) -->
+    <p class="wk-line" id="wk-line"></p>
+  </header>
+  <!-- PLACEHOLDER: one block per work, from SITE.works in js/site.js (edit them there; this list fills itself) -->
+  <ul class="wk-grid" id="wk-grid"></ul>
+  <p class="wk-foot"><a class="wk-back" href="index.html"><span aria-hidden="true">←</span> back to the pond</a></p>
+</main>
+<noscript><p class="nojs">The project list needs JavaScript.</p></noscript>
+
+<script src="js/site.js"></script>
+<script src="js/works.js"></script>
+</body>
+</html>
