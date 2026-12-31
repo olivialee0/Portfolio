@@ -27,10 +27,9 @@
     // one block = image, title + year, description, role / tools, link
     const meta = document.createElement('div'); meta.className = 'wk-meta';
     const h = document.createElement('h2'); h.className = 'wk-name'; h.textContent = w.title || 'Untitled work';
-    meta.appendChild(h);
-    if (w.year) { const y = document.createElement('span'); y.className = 'wk-year'; y.textContent = w.year; meta.appendChild(y); }
-    else h.style.gridColumn = '1 / -1';                              // no year: the title takes the whole row
-    if (w.desc) { const p = document.createElement('p'); p.className = 'wk-desc'; p.textContent = w.desc; meta.appendChild(p); }
+    const y = document.createElement('span'); y.className = 'wk-year'; y.textContent = w.year || '';
+    const p = document.createElement('p'); p.className = 'wk-desc'; p.textContent = w.desc || '';
+    meta.append(h, y, p);
     if (w.role) { const r = document.createElement('p'); r.className = 'wk-role'; r.textContent = w.role; meta.appendChild(r); }
     if (w.link) {
       const go = document.createElement('span'); go.className = 'wk-go';
