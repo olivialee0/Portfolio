@@ -6,13 +6,15 @@
   document.getElementById('wk-line').textContent = S.worksLine || '';
 
   const grid = document.getElementById('wk-grid');
-  const external = url => /^https?:\/\//i.test(url);
+  // where a block goes: its own link if set, else its project page (project.html?id=…), always in a new tab
+  const pageOf = w => w.link || (w.id ? `project.html?id=${encodeURIComponent(w.id)}` : '');
   S.works.forEach((w, i) => {
     const li = document.createElement('li');
-    const card = document.createElement(w.link ? 'a' : 'div');
+    const to = pageOf(w);
+    const card = document.createElement(to ? 'a' : 'div');
     card.className = 'wk-card';
     card.style.setProperty('--h', (196 + i * 23) % 360);           // each placeholder thumbnail gets its own shade of pond
-    if (w.link) { card.href = w.link; if (external(w.link)) { card.target = '_blank'; card.rel = 'noopener'; } }
+    if (to) { card.href = to; card.target = '_blank'; card.rel = 'noopener'; }
 
     const thumb = document.createElement('div'); thumb.className = 'wk-thumb';
     if (w.image) {
@@ -27,13 +29,14 @@
     // one block = image, title + year, description, role / tools, link
     const meta = document.createElement('div'); meta.className = 'wk-meta';
     const h = document.createElement('h2'); h.className = 'wk-name'; h.textContent = w.title || 'Untitled work';
-    const y = document.createElement('span'); y.className = 'wk-year'; y.textContent = w.year || '';
-    const p = document.createElement('p'); p.className = 'wk-desc'; p.textContent = w.desc || '';
-    meta.append(h, y, p);
+    h.classList.toggle('solo', !w.year);                             // no year: the title takes the whole row
+    meta.appendChild(h);
+    if (w.year) { const y = document.createElement('span'); y.className = 'wk-year'; y.textContent = w.year; meta.appendChild(y); }
+    if (w.desc) { const p = document.createElement('p'); p.className = 'wk-desc'; p.textContent = w.desc; meta.appendChild(p); }
     if (w.role) { const r = document.createElement('p'); r.className = 'wk-role'; r.textContent = w.role; meta.appendChild(r); }
-    if (w.link) {
+    if (to) {
       const go = document.createElement('span'); go.className = 'wk-go';
-      go.innerHTML = external(w.link) ? 'View project<span aria-hidden="true"> ↗</span><span class="sr"> (opens in a new tab)</span>' : 'View project<span aria-hidden="true"> →</span>';
+      go.innerHTML = 'View project<span aria-hidden="true"> ↗</span><span class="sr"> (opens in a new tab)</span>';
       meta.appendChild(go);
     }
     card.append(thumb, meta);

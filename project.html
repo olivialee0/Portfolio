@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" class="works">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Olivia · project</title>
+<meta name="description" content="A project.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Gochi+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="works">
+<!-- one page for every work: project.html?id=… shows that work from SITE.works in js/site.js.
+     Write a page's text and add its pictures in that work's page: { … } block in js/site.js, not here. -->
+<div class="wbg" aria-hidden="true"></div>
+
+<!-- top nav: the same on every page; the links are filled from SITE in js/site.js -->
+<header class="bar">
+  <a class="brand" href="index.html" data-site="name">Olivia</a>
+  <nav class="nav" aria-label="Main">
+    <a data-site="linkedin" href="https://www.linkedin.com/in/olivialee609/" target="_blank" rel="noopener">LinkedIn<span class="ext" aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a>
+    <a data-site="github" href="https://github.com/olivialee0?tab=repositories" target="_blank" rel="noopener">GitHub<span class="ext" aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a>
+    <a href="works.html">Works</a>
+  </nav>
+  <div class="tools">
+    <button id="moon" aria-label="Night pond" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="wk pj" id="pj">
+  <!-- filled from SITE.works in js/site.js by js/project.js -->
+</main>
+<noscript><p class="nojs">The project page needs JavaScript.</p></noscript>
+
+<script src="js/site.js"></script>
+<script src="js/project.js"></script>
+</body>
+</html>
